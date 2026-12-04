@@ -494,7 +494,6 @@
     "SIKA.SW": "base",
     "SKA-B.ST": "base",
     "SKF-B.ST": "base",
-    "SKFVER-B.ST": "missing",
     "SLHN.SW": "base",
     "SMIN.L": "base",
     "SN.L": "base",
@@ -604,9 +603,9 @@
     "ZURN.SW": "base"
   },
   "summary": {
-    "expected": 602,
-    "covered": 602,
+    "expected": 601,
+    "covered": 601,
     "base": 579,
-    "fetch": 23
+    "fetch": 22
   }
 }
