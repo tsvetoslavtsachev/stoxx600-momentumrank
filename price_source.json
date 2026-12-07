@@ -309,7 +309,6 @@
     "KCR.HE": "base",
     "KER.PA": "base",
     "KESKOB.HE": "base",
-    "KESKOBN0126.HE": "missing",
     "KGF.L": "base",
     "KGH.WA": "base",
     "KGX.DE": "base",
@@ -603,9 +602,9 @@
     "ZURN.SW": "base"
   },
   "summary": {
-    "expected": 601,
-    "covered": 601,
+    "expected": 600,
+    "covered": 600,
     "base": 579,
-    "fetch": 22
+    "fetch": 21
   }
 }
