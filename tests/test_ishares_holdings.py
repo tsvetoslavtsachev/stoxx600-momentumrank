@@ -60,3 +60,42 @@ def test_truncated_file_is_rejected():
 def test_cp1252_bytes_decode():
     assert decode_bytes("Börse".encode("cp1252")) == "Börse"
     assert decode_bytes("\ufeffBörse".encode("utf-8")) == "Börse"
+
+
+# The product-data API of the rebuilt iShares site (from 08.12.2026): JSON,
+# one data point per column with its German label and German-formatted values.
+
+def _api_payload_from_fixture(drop_last_of=None):
+    import csv
+    lines = _sample().splitlines()
+    i = next(n for n, ln in enumerate(lines) if ln.startswith("Emittententicker"))
+    rows = list(csv.reader(lines[i:]))
+    header, body = rows[0], [r for r in rows[1:] if r]
+    points = {"asOfDate": {"label": "", "formattedValue": "08.Okt.2026", "value": 20261008}}
+    for j, label in enumerate(header):
+        vals = [r[j] for r in body]
+        if label == drop_last_of:
+            vals = vals[:-1]
+        points[f"col{j}"] = {"label": label, "formattedValue": vals}
+    return {"componentsByNameMap": {"holdings": {"containersByNameMap": {
+        "all": {"dataPointsByNameMap": points}}}}}
+
+
+def test_api_json_gives_the_same_table_as_the_csv():
+    from ishares_holdings import api_json_to_csv
+    via_api = parse_holdings_csv(api_json_to_csv(_api_payload_from_fixture()))
+    via_csv = parse_holdings_csv(_sample())
+    assert len(via_api) == len(via_csv) == 602
+    assert via_api.equals(via_csv)
+
+
+def test_api_json_without_holdings_is_a_clear_error():
+    from ishares_holdings import api_json_to_csv
+    with pytest.raises(IsharesHoldingsError, match="holdings.all"):
+        api_json_to_csv({"componentsByNameMap": {}})
+
+
+def test_api_json_ragged_columns_are_rejected():
+    from ishares_holdings import api_json_to_csv
+    with pytest.raises(IsharesHoldingsError, match="differ in length"):
+        api_json_to_csv(_api_payload_from_fixture(drop_last_of="Kurs"))

@@ -33,8 +33,19 @@ import requests
 
 _PRODUCT = "https://www.ishares.com/de/privatanleger/de/produkte/251931"
 
+# The product-data API behind the new iShares site (found 12.12.2026: the site
+# was rebuilt and every CSV link below returns the HTML page or 404 since
+# 08.12.2026). JSON with the same German column labels as the old DE CSV.
+ISHARES_API_URL = (
+    "https://www.ishares.com/varnish-api/uk-retail01-product-data/product-data/api/v2/"
+    "get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=holdings.all"
+    "&locale=de_DE&portfolioId=251931&targetSite=de-ishares-v2&userType=individual"
+    "&excludeContent=true&includeConfig=true"
+)
+
 # Tried in order; the first response that parses wins.
 ISHARES_URLS = (
+    ISHARES_API_URL,
     # Swiss professional site, English columns (verified by hand 22.11.2026,
     # holdings as of 19.11.2026, 601 equities). Values are normalised to the
     # German form below, so callers see the same strings as from the DE site.
@@ -267,6 +278,33 @@ def crosscheck_xtrackers(ishares: pd.DataFrame, timeout: int = 30, log=print) ->
     return res
 
 
+def api_json_to_csv(payload: dict) -> str:
+    """Turn the product-data API JSON into the old DE holdings CSV text, so the
+    one parser (and its checks) handles both. Uses each column's German label
+    and its German-formatted values, as the DE CSV had them."""
+    try:
+        points = (payload["componentsByNameMap"]["holdings"]["containersByNameMap"]
+                  ["all"]["dataPointsByNameMap"])
+    except (KeyError, TypeError):
+        raise IsharesHoldingsError("iShares API JSON has no holdings.all data points") from None
+    cols = [(p["label"], p["formattedValue"]) for p in points.values()
+            if isinstance(p, dict) and p.get("label") and isinstance(p.get("formattedValue"), list)]
+    if not cols:
+        raise IsharesHoldingsError("iShares API JSON has no holdings columns")
+    n = {len(v) for _, v in cols}
+    if len(n) != 1:
+        raise IsharesHoldingsError(f"iShares API columns differ in length: {sorted(n)}")
+    as_of = (points.get("asOfDate") or {}).get("formattedValue") or ""
+    out = io.StringIO()
+    w = csv.writer(out, quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+    w.writerow(["Fondsposition per", as_of])
+    w.writerow([])
+    w.writerow([label for label, _ in cols])
+    for row in zip(*(vals for _, vals in cols)):
+        w.writerow(["" if v is None else v for v in row])
+    return out.getvalue()
+
+
 def fetch_holdings(urls=ISHARES_URLS, attempts: int = 3, timeout: int = 30,
                    log=print) -> pd.DataFrame:
     """Download and parse EXSA holdings. Tries each URL (with retries on
@@ -282,8 +320,15 @@ def fetch_holdings(urls=ISHARES_URLS, attempts: int = 3, timeout: int = 30,
                 if attempt < attempts:
                     time.sleep(3 * attempt)
                 continue
-            text = decode_bytes(resp.content)
             ctype = resp.headers.get("content-type")
+            if "json" in (ctype or ""):
+                try:
+                    text = api_json_to_csv(resp.json())
+                except (IsharesHoldingsError, ValueError) as e:
+                    outcomes.append(f"{url}: {e}")
+                    break
+            else:
+                text = decode_bytes(resp.content)
             log(f"  iShares: {len(text)} chars, status {resp.status_code}, "
                 f"content-type {ctype!r} from {url}")
             try:
