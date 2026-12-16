@@ -116,6 +116,7 @@
     "BP.L": "base",
     "BPE.MI": "base",
     "BPT.L": "base",
+    "BRAV.ST": "fetch",
     "BRBY.L": "base",
     "BT-A.L": "base",
     "BTRW.L": "base",
@@ -601,9 +602,9 @@
     "ZURN.SW": "base"
   },
   "summary": {
-    "expected": 599,
-    "covered": 599,
+    "expected": 600,
+    "covered": 600,
     "base": 578,
-    "fetch": 21
+    "fetch": 22
   }
 }

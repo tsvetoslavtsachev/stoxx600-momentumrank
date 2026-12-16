@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-15 06:34 UTC",
+  "updated": "2026-12-16 04:17 UTC",
   "source": "iShares EXSA + yfinance",
-  "count": 599,
-  "fresh_count": 598,
+  "count": 600,
+  "fresh_count": 599,
   "stale_count": 1,
   "missing_count": 0,
   "retry_recovered": 0,
   "fresh_rate": 0.9983,
   "total_rate": 1.0,
-  "vol_ok": 599,
+  "vol_ok": 600,
   "partial_history_count": 2,
   "stale": false,
   "warnings": []
