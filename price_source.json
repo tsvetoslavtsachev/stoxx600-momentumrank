@@ -125,6 +125,7 @@
     "BZU.MI": "base",
     "CA.PA": "base",
     "CABK.MC": "base",
+    "CAMX.ST": "base",
     "CAP.PA": "base",
     "CARL-B.CO": "base",
     "CAST.ST": "base",
@@ -270,6 +271,7 @@
     "HSBA.L": "base",
     "HSX.L": "base",
     "HTO.AT": "fetch",
+    "HTWS.L": "fetch",
     "HUBN.SW": "base",
     "HUH1V.HE": "base",
     "HWDN.L": "base",
@@ -390,6 +392,7 @@
     "NXT.L": "base",
     "OCTV-SDB.ST": "fetch",
     "OMV.VI": "base",
+    "OPTIMA.AT": "fetch",
     "OR.PA": "base",
     "ORA.PA": "base",
     "ORK.OL": "base",
@@ -399,6 +402,7 @@
     "PAF.L": "base",
     "PAH3.DE": "base",
     "PEO.WA": "base",
+    "PGE.WA": "fetch",
     "PGHN.SW": "base",
     "PHIA.AS": "base",
     "PHP.L": "base",
@@ -520,6 +524,7 @@
     "STLAM.MI": "base",
     "STMMI.MI": "base",
     "STMN.SW": "base",
+    "STR.VI": "fetch",
     "SU.PA": "base",
     "SUBC.OL": "base",
     "SUN.SW": "base",
@@ -602,9 +607,9 @@
     "ZURN.SW": "base"
   },
   "summary": {
-    "expected": 600,
-    "covered": 600,
-    "base": 578,
-    "fetch": 22
+    "expected": 605,
+    "covered": 605,
+    "base": 579,
+    "fetch": 26
   }
 }
