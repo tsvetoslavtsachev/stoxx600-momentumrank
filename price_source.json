@@ -145,7 +145,6 @@
     "CPR.MI": "base",
     "CRDA.L": "base",
     "CS.PA": "base",
-    "CSG.AS": "base",
     "CTEC.L": "base",
     "CVC.AS": "base",
     "CWK.L": "base",
@@ -156,7 +155,6 @@
     "DEMANT.CO": "base",
     "DG.PA": "base",
     "DGE.L": "base",
-    "DHER.DE": "base",
     "DHL.DE": "base",
     "DIE.BR": "base",
     "DIM.PA": "base",
@@ -264,7 +262,6 @@
     "HM-B.ST": "base",
     "HNR1.DE": "base",
     "HO.PA": "base",
-    "HOC.L": "base",
     "HOLM-B.ST": "base",
     "HOLN.SW": "base",
     "HOT.DE": "base",
@@ -550,7 +547,6 @@
     "TGS.OL": "base",
     "TKA.DE": "base",
     "TLX.DE": "base",
-    "TOM.OL": "base",
     "TPEIR.AT": "fetch",
     "TPRO.MI": "base",
     "TREL-B.ST": "base",
@@ -602,14 +598,13 @@
     "XTB.WA": "fetch",
     "YAR.OL": "base",
     "ZAL.DE": "base",
-    "ZEAL.CO": "base",
     "ZEG.L": "base",
     "ZURN.SW": "base"
   },
   "summary": {
-    "expected": 605,
-    "covered": 605,
-    "base": 579,
+    "expected": 600,
+    "covered": 600,
+    "base": 574,
     "fetch": 26
   }
 }
